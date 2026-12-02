@@ -349,36 +349,44 @@ section{padding-block:clamp(64px,10vw,112px)}
 .hx-float.r{right:clamp(16px,12vw,200px);top:46%;rotate:8deg;animation-delay:-3s}
 .hx-float.r2{right:clamp(40px,20vw,320px);top:17%;width:clamp(36px,3.4vw,48px);border-radius:12px;opacity:.55;animation-delay:-1.5s}
 @keyframes hxFloat{50%{transform:translateY(-12px)}}
-.hx-fan{position:relative;z-index:2;margin-top:auto;padding-top:clamp(36px,5vw,56px);display:flex;justify-content:center;align-items:flex-end;width:100%;max-width:1240px}
-.hc{--w:clamp(150px,19vw,262px);position:relative;flex:none;width:var(--w);aspect-ratio:3/3.9;margin-bottom:-40px;margin-inline:calc(var(--w) * -.035);border-radius:clamp(20px,2.4vw,32px) clamp(20px,2.4vw,32px) 0 0;overflow:hidden;background:var(--c);box-shadow:0 -10px 40px -12px rgba(62,26,94,.45),inset 0 0 0 1px rgba(255,255,255,.14);transform-origin:50% 100%;transform:translateY(var(--y)) rotate(var(--r));transition:transform .5s cubic-bezier(.2,.8,.2,1);text-align:left}
+.hx-fan{--w:clamp(150px,19vw,262px);position:relative;z-index:2;margin-top:auto;width:100%;height:calc(var(--w) * 1.3 * 1.18 + clamp(36px,5vw,56px) - 40px);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
+body.sealed .hx-fan{transform:translateY(45%);opacity:0}
+.hc{position:absolute;left:50%;bottom:-40px;width:var(--w);aspect-ratio:3/3.9;margin-left:calc(var(--w) / -2);border-radius:clamp(20px,2.4vw,32px) clamp(20px,2.4vw,32px) 0 0;overflow:hidden;background:var(--c);box-shadow:0 -10px 40px -12px rgba(62,26,94,.45),inset 0 0 0 1px rgba(255,255,255,.14);transform-origin:50% 100%;transform:translateX(var(--x)) translateY(calc(var(--y) - var(--lift,0px))) rotate(var(--r)) scale(var(--sc));opacity:var(--o);transition:transform .95s cubic-bezier(.65,.05,.25,1),opacity .6s;text-align:left;cursor:pointer;margin-top:0}
+.hc.jump{transition:none}
 .hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 25%)}
 .hc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--c) 0%,color-mix(in srgb,var(--c) 70%,transparent) 22%,transparent 50%)}
-.hc-t{position:absolute;z-index:2;left:clamp(14px,1.6vw,22px);top:clamp(14px,1.6vw,22px);right:clamp(70px,6.5vw,92px);display:grid;gap:2px}
-.hc-t b{font-family:var(--f-serif);font-weight:700;font-size:clamp(17px,1.9vw,28px);line-height:1.05;color:#fff}
-.hc-t small{font-size:clamp(10px,.95vw,13px);color:rgba(255,255,255,.8)}
-.hc-chip{position:absolute;z-index:2;right:clamp(12px,1.4vw,18px);top:clamp(14px,1.6vw,22px);display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(23,10,38,.35);backdrop-filter:blur(6px);font-size:clamp(10px,1vw,13px);font-weight:500;color:#fff;white-space:nowrap}
-.hc-chip i{width:20px;height:20px;border-radius:50%;background:#fff;display:grid;place-items:center}
-.hc-chip i svg{width:11px;height:11px;color:var(--c)}
-.hc.c1{--r:-13deg;--y:70px;--c:#3E1A5E;z-index:1}
-.hc.c2{--r:-6deg;--y:26px;--c:#7A4FA8;z-index:2}
-.hc.c3{--w:clamp(176px,23vw,320px);--r:0deg;--y:0px;--c:#9C7CC8;z-index:5;margin-inline:calc(var(--w) * -.03)}
-.hc:not(.c3) .hc-t b{font-size:clamp(15px,1.5vw,22px)}
-.hc.c4{--r:6deg;--y:26px;--c:#8A5CC0;z-index:2}
-.hc.c5{--r:13deg;--y:70px;--c:#5B2D86;z-index:1}
-.hc:hover{transform:translateY(calc(var(--y) - 16px)) rotate(var(--r))}
-body.sealed .hc{transform:translateY(60%) rotate(0deg)}
-.hc.c2,.hc.c4{transition-delay:.08s}.hc.c1,.hc.c5{transition-delay:.16s}
+.hc-t{position:absolute;z-index:2;left:clamp(12px,1.4vw,20px);top:clamp(12px,1.4vw,20px);right:clamp(64px,6vw,84px);display:grid;gap:2px}
+.hc-t b{font-family:var(--f-serif);font-weight:700;font-size:clamp(15px,1.55vw,23px);line-height:1.05;color:#fff}
+.hc-t small{font-size:clamp(9px,.85vw,12px);color:rgba(255,255,255,.82)}
+.hc-chip{position:absolute;z-index:2;right:clamp(10px,1.2vw,16px);top:clamp(12px,1.4vw,20px);display:flex;align-items:center;gap:5px;padding:3px 9px 3px 3px;border-radius:999px;background:rgba(23,10,38,.35);backdrop-filter:blur(6px);font-size:clamp(9px,.9vw,12px);font-weight:500;color:#fff;white-space:nowrap}
+.hc-chip i{width:18px;height:18px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.hc-chip i svg{width:10px;height:10px;color:var(--c)}
+/* slots: 0 is the big centre card; cards move one slot left on every tick */
+.hc{--x:calc(var(--w) * 3.4);--y:150px;--r:22deg;--sc:.9;--o:0;z-index:0}
+.hc[data-s="-3"]{--x:calc(var(--w) * -3.4);--y:150px;--r:-22deg;--sc:.9;--o:0;z-index:0}
+.hc[data-s="-2"]{--x:calc(var(--w) * -2.02);--y:70px;--r:-13deg;--sc:1;--o:1;z-index:1}
+.hc[data-s="-1"]{--x:calc(var(--w) * -1.06);--y:24px;--r:-6deg;--sc:1;--o:1;z-index:2}
+.hc[data-s="0"]{--x:0px;--y:0px;--r:0deg;--sc:1.2;--o:1;z-index:5}
+.hc[data-s="1"]{--x:calc(var(--w) * 1.06);--y:24px;--r:6deg;--sc:1;--o:1;z-index:2}
+.hc[data-s="2"]{--x:calc(var(--w) * 2.02);--y:70px;--r:13deg;--sc:1;--o:1;z-index:1}
+.hc[data-s="3"]{--x:calc(var(--w) * 3.4);--y:150px;--r:22deg;--sc:.9;--o:0;z-index:0}
+.hc:hover{--lift:14px}
+.hc[data-s="0"] .hc-t b{font-size:clamp(16px,1.6vw,24px)}
+.hx-dots{position:relative;z-index:6;display:flex;gap:6px;justify-content:center;margin-top:18px}
+.hx-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(46,20,70,.22);cursor:pointer;transition:width .4s,background .4s}
+.hx-dots button.on{width:22px;background:var(--ink)}
 .rh-count{padding-block:34px 10px}
 .rh-cd-label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);font-weight:500}
 @media (max-width:700px){.hx-float.r2{display:none}.hx-float.l{top:auto;bottom:62%;left:12px}.hx-float.r{top:auto;bottom:66%;right:12px}}
 @media (max-width:560px){
   .hx{min-height:0}
-  .hc.c1,.hc.c5{display:none}
-  .hc{--w:36vw}.hc.c3{--w:44vw}
+  .hx-fan{--w:40vw}
+  .hc[data-s="-2"],.hc[data-s="2"]{--o:0}
+  .hc[data-s="-1"]{--x:calc(var(--w) * -.98)}.hc[data-s="1"]{--x:calc(var(--w) * .98)}
   .hc-t{right:12px}.hc-chip{display:none}
   .hx-float{display:none}
 }
-@media (prefers-reduced-motion:reduce){.hx-float{animation:none}body.sealed .hc{transform:translateY(var(--y)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.hx-float{animation:none}body.sealed .hx-fan{transform:none;opacity:1}}
 /* sealed gate */
 body.sealed{overflow:hidden}
 .gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;perspective:1800px}
@@ -484,13 +492,7 @@ document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&!t.
     <h1 class="hx-title">Japheth<span class="amp">&amp;</span>Praise</h1>
     <p class="hx-sub">From a church choir to a lifetime promise. Join us as we say “I do” and celebrate a love that feels like home.</p>
     <div class="hx-ctas"><a class="hx-cta gold" href="#rsvp">RSVP now</a><a class="hx-cta line" href="#events">The day →</a></div>
-    <div class="hx-fan">
-      <figure class="hc c1"><img src="img/p/03.jpg" alt="Japheth and Praise on a bicycle" style="--p:58% 30%"><figcaption class="hc-t"><b>The Beginning</b><small>A voice in the choir</small></figcaption><span class="hc-chip"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.7-8 11-8 11z"/></svg></i>2024</span></figure>
-      <figure class="hc c2"><img src="img/p/14.jpg" alt="Praise holding Japheth close" style="--p:50% 30%"><figcaption class="hc-t"><b>Falling Deeper</b><small>Every visit, every laugh</small></figcaption><span class="hc-chip"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.7-8 11-8 11z"/></svg></i>2025</span></figure>
-      <figure class="hc c3"><img src="img/p/08-lg.jpg" alt="Praise hugging Japheth from behind, both smiling" style="--p:50% 30%"><figcaption class="hc-t"><b>Japheth &amp; Praise</b><small>Wedding · Kaduna</small></figcaption><span class="hc-chip"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.7-8 11-8 11z"/></svg></i>26.12</span></figure>
-      <figure class="hc c4"><img src="img/p/22.jpg" alt="Praise's hand with her engagement ring resting in Japheth's palm" style="--p:50% 35%"><figcaption class="hc-t"><b>The Promise</b><small>She said yes</small></figcaption><span class="hc-chip"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.7-8 11-8 11z"/></svg></i>2026</span></figure>
-      <figure class="hc c5"><img src="img/p/13.jpg" alt="Praise laughing as Japheth hugs her" style="--p:55% 30%"><figcaption class="hc-t"><b>Forever</b><small>#4everwithjaphraise</small></figcaption><span class="hc-chip"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.7-8 11-8 11z"/></svg></i>∞</span></figure>
-    </div>
+    <div class="hx-fan" id="fan" aria-roledescription="carousel" aria-label="Photos of Japheth and Praise"></div>
   </section>
   <div class="hero-meta rh-count">
     <span class="rh-cd-label">Counting down to 26 December 2026</span>
@@ -804,6 +806,54 @@ GROUPS.forEach((g,gi)=>{
 document.getElementById('galRow').innerHTML=html;
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// hero card slider: cards slide one place right-to-left every few seconds; the centre card is the big one
+(function(){
+  const heart='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.7-8 11-8 11z"/></svg>';
+  const CARDS=[
+    ['08','Japheth &amp; Praise','Wedding · Kaduna','26.12','50% 30%','Praise hugging Japheth from behind, both smiling'],
+    ['22','The Promise','She said yes','2026','50% 35%','Her ring resting in his palm'],
+    ['13','Forever','#4everwithjaphraise','∞','55% 30%','Praise laughing as Japheth hugs her'],
+    ['20','Garden Glow','Ankara, lace &amp; bougainvillea','2026','50% 25%','Japheth and Praise in the garden'],
+    ['09','Simply Us','White tees, blue jeans','2025','50% 25%','Japheth and Praise in denim'],
+    ['18','The Bride','Praise Mali','P','50% 20%','Praise in a black dress'],
+    ['06','Built for Two','The bicycle shoot','2024','58% 30%','Japheth and Praise on a bicycle'],
+    ['12','Petals','All smiles','2025','45% 30%','Japheth and Praise among rose petals'],
+    ['19','Ankara &amp; Lace','Our garden shoot','2026','50% 25%','Japheth and Praise smiling in the garden'],
+    ['14','Falling Deeper','Every visit, every laugh','2025','50% 30%','Praise holding Japheth close'],
+    ['17','Evening','Red curls, peach suit','2025','50% 25%','Japheth and Praise in evening wear'],
+    ['03','The Beginning','A voice in the choir','2024','58% 30%','Japheth and Praise by the bicycle'],
+  ];
+  const COLS=['#9C7CC8','#7A4FA8','#5B2D86','#8A5CC0','#3E1A5E','#A986D4'];
+  const fan=document.getElementById('fan'),N=CARDS.length;
+  fan.innerHTML=CARDS.map((c,i)=>`<figure class="hc" data-i="${i}" style="--c:${COLS[i%COLS.length]}"><img src="img/p/${c[0]}${i===0?'-lg':''}.jpg" alt="${c[5]}" style="--p:${c[4]}"${i>3&&i<N-2?' loading="lazy"':''}><figcaption class="hc-t"><b>${c[1]}</b><small>${c[2]}</small></figcaption><span class="hc-chip"><i>${heart}</i>${c[3]}</span></figure>`).join('');
+  const cards=[...fan.children];
+  let cur=0,timer=null;
+  const slotOf=i=>{let d=((i-cur)%N+N)%N;if(d>N/2)d-=N;return d}; // -N/2..N/2
+  function render(){
+    cards.forEach((el,i)=>{
+      const d=slotOf(i),prev=+el.dataset.s;
+      const s=Math.abs(d)<=3?d:(d<0?-3:3);
+      if(!isNaN(prev)&&Math.abs(s-prev)>3){el.classList.add('jump');void el.offsetWidth;}
+      el.dataset.s=s;
+      if(el.classList.contains('jump'))requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('jump')));
+      el.setAttribute('aria-hidden',Math.abs(s)>2);
+      if(Math.abs(d)<=3){const im=el.querySelector('img');im.loading='eager'}
+    });
+  }
+  const go=n=>{cur=(n+N)%N;render()};
+  const next=()=>go(cur+1);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start=()=>{if(reduce)return;stop();timer=setInterval(next,3400)};
+  const stop=()=>{clearInterval(timer);timer=null};
+  cards.forEach((el,i)=>el.addEventListener('click',()=>{go(i);start()}));
+  fan.addEventListener('mouseenter',stop);fan.addEventListener('mouseleave',start);
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  // swipe on phones
+  let sx=null;fan.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  fan.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));start()}sx=null});
+  render();start();
+})();
 
 // sealed gate
 document.body.classList.add('sealed');
